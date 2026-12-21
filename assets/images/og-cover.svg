@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1f3a"/><stop offset="1" stop-color="#164b78"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1010" cy="140" r="260" fill="#2d8db9" opacity=".22"/>
+  <circle cx="1050" cy="490" r="200" fill="#65c7ef" opacity=".12"/>
+  <path d="M110 125h76v76h-76z" rx="18" fill="none" stroke="#65c7ef" stroke-width="5"/>
+  <path d="M129 182v-38h8l28 25v-25h9v38h-8l-28-25v25z" fill="#fff"/>
+  <text x="110" y="280" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="5" fill="#9edbf3">SMK ANALIS KESEHATAN JEMBER</text>
+  <text x="110" y="375" font-family="Arial,sans-serif" font-size="64" font-weight="700" fill="#fff">Skills, Dreams</text>
+  <text x="110" y="455" font-family="Arial,sans-serif" font-size="64" font-weight="700" fill="#fff">and <tspan fill="#65c7ef">Actions.</tspan></text>
+  <text x="112" y="525" font-family="Arial,sans-serif" font-size="24" fill="#d5e7f1">Membangun kompetensi. Menyiapkan masa depan.</text>
+</svg>

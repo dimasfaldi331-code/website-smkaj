@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 520" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="100" y1="40" x2="520" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#DCE9F5"/></linearGradient>
+    <linearGradient id="glass" x1="240" y1="120" x2="360" y2="380" gradientUnits="userSpaceOnUse"><stop stop-color="#9FC5E5" stop-opacity=".75"/><stop offset="1" stop-color="#EFF7FC" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="blue" x1="170" y1="250" x2="425" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#4B80B1"/><stop offset="1" stop-color="#153D67"/></linearGradient>
+    <filter id="shadow" x="50" y="30" width="520" height="470" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <ellipse cx="317" cy="435" rx="210" ry="30" fill="#244D78" opacity=".12" filter="url(#shadow)"/>
+  <circle cx="315" cy="260" r="205" fill="url(#panel)"/>
+  <circle cx="315" cy="260" r="183" stroke="#B8CDDF" stroke-dasharray="3 9"/>
+  <path d="M106 314c45-69 87-96 151-89 55 6 82 40 131 36 39-3 74-35 115-83" stroke="#AFC7DE" stroke-width="2" stroke-dasharray="5 8"/>
+  <circle cx="500" cy="178" r="8" fill="#D6AD62"/><circle cx="155" cy="300" r="6" fill="#6F9BC2"/>
+  <!-- open book -->
+  <path d="M127 345c53-23 102-19 151 5v74c-48-25-98-28-151-5v-74Z" fill="#fff" stroke="#AFC4D8" stroke-width="2"/>
+  <path d="M278 350c51-24 102-28 153-5v74c-51-23-102-20-153 5v-74Z" fill="#E8F0F7" stroke="#AFC4D8" stroke-width="2"/>
+  <path d="M278 350v74M146 362c38-12 75-10 111 7M146 381c38-12 75-10 111 7M294 366c40-17 77-19 121-8M294 386c40-17 77-19 121-8" stroke="#C3D2E0" stroke-width="2" stroke-linecap="round"/>
+  <!-- microscope silhouette -->
+  <path d="M393 128c-3-15 6-29 22-33l22-6 10 39-24 7c-13 4-26 1-30-7Z" fill="#173D66"/>
+  <path d="m421 126 15 52c8 27-8 48-33 52l-38 7" stroke="#173D66" stroke-width="19" stroke-linecap="round"/>
+  <path d="M352 233h76M370 233c-6 35-29 56-63 56h-8" stroke="#173D66" stroke-width="17" stroke-linecap="round"/>
+  <path d="M302 287h126" stroke="#D6AD62" stroke-width="8" stroke-linecap="round"/>
+  <path d="M335 292v29M301 321h71" stroke="#173D66" stroke-width="13" stroke-linecap="round"/>
+  <path d="M343 321v26h-43" stroke="#173D66" stroke-width="11" stroke-linecap="round"/>
+  <!-- flask -->
+  <path d="M218 132h52v18l-8 16v100c0 17-14 31-31 31h-32c-17 0-31-14-31-31V166l-8-16v-18h58Z" fill="url(#glass)" stroke="#4D7EA9" stroke-width="4"/>
+  <path d="M170 224c34-13 69 12 103 0v42c0 17-14 31-31 31h-41c-17 0-31-14-31-31v-42Z" fill="#76A9D0" opacity=".75"/>
+  <path d="M190 250c15-6 28 4 42 0 12-4 21-4 33 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <path d="M179 147h93" stroke="#4D7EA9" stroke-width="5" stroke-linecap="round"/>
+  <!-- creative pencil -->
+  <path d="m440 315 53 53-25 25-53-53 25-25Z" fill="#D6AD62"/>
+  <path d="m415 340-11 40 40-11" fill="#F2E2C2" stroke="#B48A48" stroke-width="2"/>
+  <path d="m468 393 25-25 13 13-25 25-13-13Z" fill="#193F68"/>
+  <path d="m491 368 8-8 13 13-8 8" stroke="#193F68" stroke-width="2"/>
+  <!-- sparkles -->
+  <path d="M120 172v23M108.5 183.5h23M493 276v17m-8.5-8.5h17" stroke="#D6AD62" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="466" cy="112" r="4" fill="#4F83B2"/><circle cx="126" cy="240" r="4" fill="#D6AD62"/>
+</svg>
