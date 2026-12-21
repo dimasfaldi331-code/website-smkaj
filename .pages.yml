@@ -1,0 +1,142 @@
+media:
+  - name: uploads
+    label: Foto & Media
+    icon: Image01
+    input: assets/uploads
+    output: /assets/uploads
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, svg]
+    rename: safe
+    maxsize: 5MB
+
+content:
+  - name: identitas
+    label: Identitas & Beranda
+    type: file
+    path: data/site.json
+    fields:
+      - name: page_title
+        label: Judul tab browser
+        type: string
+      - name: meta_description
+        label: Deskripsi SEO
+        type: text
+      - name: hero_eyebrow
+        label: Label kecil di beranda
+        type: string
+      - name: hero_title
+        label: Judul utama beranda (gunakan baris baru untuk pindah baris)
+        type: text
+      - name: hero_description
+        label: Deskripsi beranda
+        type: text
+      - name: hero_image
+        label: Foto/ilustrasi beranda (opsional)
+        type: image
+        options:
+          media: uploads
+      - name: about_heading
+        label: Judul bagian profil
+        type: text
+      - name: about_intro
+        label: Pengantar profil
+        type: text
+      - name: vision
+        label: Visi sekolah
+        type: text
+      - name: spmb_title
+        label: Judul SPMB
+        type: text
+      - name: spmb_description
+        label: Deskripsi SPMB
+        type: text
+      - name: spmb_url
+        label: Tautan formulir/informasi SPMB (opsional)
+        type: string
+      - name: address
+        label: Alamat sekolah
+        type: text
+      - name: whatsapp_url
+        label: Tautan WhatsApp lengkap (contoh https://wa.me/628...)
+        type: string
+      - name: email
+        label: Email sekolah
+        type: string
+      - name: instagram_url
+        label: Tautan Instagram
+        type: string
+
+  - name: program
+    label: Program Keahlian
+    type: file
+    path: data/programs.json
+    list: true
+    fields:
+      - name: title
+        label: Nama program
+        type: string
+        required: true
+      - name: category
+        label: Kategori
+        type: string
+      - name: description
+        label: Deskripsi
+        type: text
+      - name: image
+        label: Foto program (opsional)
+        type: image
+        options:
+          media: uploads
+      - name: link
+        label: Tautan informasi (opsional)
+        type: string
+
+  - name: berita
+    label: Berita & Kegiatan
+    type: file
+    path: data/news.json
+    list: true
+    fields:
+      - name: title
+        label: Judul berita
+        type: string
+        required: true
+      - name: date
+        label: Tanggal (contoh 21 Desember 2026)
+        type: string
+      - name: category
+        label: Kategori
+        type: string
+      - name: excerpt
+        label: Ringkasan berita
+        type: text
+      - name: image
+        label: Foto berita (opsional)
+        type: image
+        options:
+          media: uploads
+      - name: link
+        label: Tautan berita lengkap (opsional)
+        type: string
+      - name: published
+        label: Tampilkan berita di website
+        type: boolean
+        default: true
+
+  - name: galeri
+    label: Galeri Sekolah (data siap dikelola)
+    type: file
+    path: data/gallery.json
+    list: true
+    fields:
+      - name: title
+        label: Keterangan foto
+        type: string
+      - name: image
+        label: Foto
+        type: image
+        options:
+          media: uploads
+      - name: date
+        label: Tanggal kegiatan
+        type: string
