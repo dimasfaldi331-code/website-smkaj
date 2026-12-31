@@ -210,7 +210,7 @@
     document.addEventListener('click', event => {
       if (!mainNav.contains(event.target) && !menuToggle.contains(event.target)) {
         closeDropdowns();
-        if (window.innerWidth <= 980) closeMobileNav();
+        if (window.innerWidth <= 1279) closeMobileNav();
       }
     });
 
@@ -221,7 +221,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 980) {
+      if (window.innerWidth > 1279) {
         mainNav.classList.remove('open');
         menuToggle.classList.remove('is-active');
         menuToggle.setAttribute('aria-expanded', 'false');
