@@ -1400,13 +1400,19 @@ html { scroll-padding-top: 100px; }
 }
 
 
-/* Hero refinement: larger and more legible school identity label */
+/* Hero refinement: make the school name itself a prominent eyebrow */
 .hero-copy .eyebrow {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  line-height: 1.25;
+  gap: 0;
+  margin-bottom: 2px;
   color: #0B2A5B;
+}
+.hero-copy .eyebrow #heroEyebrow {
+  display: block;
+  font-size: clamp(30px, 2.25vw, 32px) !important;
+  font-weight: 800 !important;
+  letter-spacing: .035em !important;
+  line-height: 1.12 !important;
+  color: #0B2A5B !important;
 }
 .hero-grid {
   padding-top: clamp(14px, 1.875vw, 26px);
@@ -1420,14 +1426,13 @@ html { scroll-padding-top: 100px; }
   .hero-grid {
     padding-top: 12px;
   }
-  .hero-copy .eyebrow {
-    font-size: 21px;
-    letter-spacing: .06em;
+  .hero-copy .eyebrow #heroEyebrow {
+    font-size: 24px !important;
+    letter-spacing: .025em !important;
   }
 }
 @media (max-width: 380px) {
-  .hero-copy .eyebrow {
-    font-size: 19px;
-    letter-spacing: .045em;
+  .hero-copy .eyebrow #heroEyebrow {
+    font-size: 21px !important;
   }
 }
