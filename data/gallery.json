@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "title": "Laboratorium Teknologi Laboratorium Medik",
+    "image": "assets/images/Laboratorium TLM 2.jpeg",
+    "date": ""
+  },
+  {
+    "title": "Laboratorium Asisten Keperawatan",
+    "image": "assets/images/Laboratorium ASKEP.jpeg",
+    "date": ""
+  },
+  {
+    "title": "Ruang Kelas SMK Analis Kesehatan Jember",
+    "image": "assets/images/Ruang Kelas.png",
+    "date": ""
+  },
+  {
+    "title": "Lapangan Olahraga Sekolah",
+    "image": "assets/images/Lapangan Olahraga.png",
+    "date": ""
+  }
+]
