@@ -47,6 +47,31 @@
     setText('spmbDescription', data.spmb_description);
     setText('contactAddress', data.address || 'Jember, Jawa Timur');
 
+    setText('footerAddress', data.address || '[ALAMAT LENGKAP SEKOLAH]');
+
+    const configureFooterLink = (key, placeholderId, linkId, href, label) => {
+      const placeholder = document.getElementById(placeholderId);
+      const link = document.getElementById(linkId);
+      if (!placeholder || !link) return;
+      if (href) {
+        link.href = href;
+        link.textContent = label;
+        link.hidden = false;
+        placeholder.hidden = true;
+      } else {
+        link.hidden = true;
+        placeholder.hidden = false;
+      }
+    };
+    const whatsappHref = safeUrl(data.whatsapp_url);
+    const emailValue = typeof data.email === 'string' ? data.email.trim() : '';
+    const emailHref = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(emailValue) ? `mailto:${emailValue}` : '';
+    const instagramHref = safeUrl(data.instagram_url);
+    configureFooterLink('whatsapp_url', 'footerWhatsappPlaceholder', 'footerWhatsappLink', whatsappHref, 'WhatsApp Sekolah ↗');
+    configureFooterLink('email', 'footerEmailPlaceholder', 'footerEmailLink', emailHref, emailValue || 'Email Sekolah');
+    configureFooterLink('instagram_url', 'footerInstagramPlaceholder', 'footerInstagramLink', instagramHref, 'Instagram Sekolah ↗');
+
+
     const contactItems = [
       ['whatsapp_url', 'contactWhatsappRow', 'contactWhatsapp', 'Hubungi sekolah'],
       ['email', 'contactEmailRow', 'contactEmail', 'Email sekolah'],
@@ -131,20 +156,87 @@
 
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
+  const siteHeader = document.querySelector('.site-header');
+  const navDropdowns = Array.from(document.querySelectorAll('.nav-dropdown'));
+
+  const closeDropdowns = (except = null) => {
+    navDropdowns.forEach(dropdown => {
+      if (dropdown === except) return;
+      dropdown.classList.remove('open');
+      const button = dropdown.querySelector('.nav-dropdown-toggle');
+      if (button) button.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  const closeMobileNav = () => {
+    if (!menuToggle || !mainNav) return;
+    mainNav.classList.remove('open');
+    menuToggle.classList.remove('is-active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Buka menu navigasi');
+    closeDropdowns();
+  };
+
   if (menuToggle && mainNav) {
     menuToggle.addEventListener('click', () => {
       const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', String(!expanded));
-      mainNav.classList.toggle('open', !expanded);
-      menuToggle.setAttribute('aria-label', expanded ? 'Buka menu navigasi' : 'Tutup menu navigasi');
+      if (expanded) {
+        closeMobileNav();
+      } else {
+        mainNav.classList.add('open');
+        menuToggle.classList.add('is-active');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', 'Tutup menu navigasi');
+      }
     });
+
+    navDropdowns.forEach(dropdown => {
+      const button = dropdown.querySelector('.nav-dropdown-toggle');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+        closeDropdowns(dropdown);
+        dropdown.classList.toggle('open', shouldOpen);
+        button.setAttribute('aria-expanded', String(shouldOpen));
+      });
+    });
+
     mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      mainNav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Buka menu navigasi');
+      closeMobileNav();
     }));
+
+    document.addEventListener('click', event => {
+      if (!mainNav.contains(event.target) && !menuToggle.contains(event.target)) {
+        closeDropdowns();
+        if (window.innerWidth <= 980) closeMobileNav();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeMobileNav();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980) {
+        mainNav.classList.remove('open');
+        menuToggle.classList.remove('is-active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      } else {
+        closeDropdowns();
+      }
+    });
   }
-  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  if (siteHeader) {
+    const updateHeaderShadow = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+    updateHeaderShadow();
+    window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+  }
+
+  const currentYear = document.getElementById('currentYear');
+  if (currentYear) currentYear.textContent = new Date().getFullYear();
 
   Promise.all([
     loadJson('data/site.json', {}),

@@ -1,8 +1,8 @@
 # Design System & UI/UX Blueprint — SMK Analis Kesehatan Jember
 
-**Versi:** 1.0  
+**Versi:** 1.1  
 **Status:** Fondasi desain untuk tahap redesign website  
-**Arah desain:** Modern Vocational School — *Clinical Precision, Creative Growth*
+**Arah desain:** Minimalist School Identity — *White + Deep Blue*
 
 Dokumen ini menjadi acuan visual dan pengalaman pengguna untuk homepage, halaman internal, komponen UI, serta pengembangan Pages CMS. Referensi visual boleh menginspirasi pola dan kualitas pengalaman, tetapi identitas, konten, foto, dan struktur informasi tetap milik SMK Analis Kesehatan Jember.
 
@@ -18,70 +18,41 @@ Prioritas desain adalah **jelas, terpercaya, mudah dipindai, mudah digunakan di 
 
 ## 2. Identitas visual
 
-### Konsep
+**Konsep:** putih dominan dengan biru tua sebagai identitas kuat. Hindari warna merah. Aksen biru cerah dipakai hanya untuk hover dan interaksi.
 
-**Clean White + Deep Navy** menjadi identitas visual utama SMAKES. Arah ini mengambil prinsip minimalisme dari referensi yang disukai: latar putih yang dominan, satu warna identitas yang kuat, tipografi tegas, serta komposisi yang rapi. Warna merah pada referensi tidak diikuti; identitas SMAKES menggunakan biru tua/navy.
-
-Karakter yang ingin ditampilkan adalah profesional, bersih, terpercaya, modern, dan tetap ramah bagi calon peserta didik. Bidang kesehatan dan DKV diperkenalkan melalui fotografi, konten, dan ilustrasi yang relevan—bukan dengan menambah banyak warna aksen.
-
-### Prinsip proporsi warna
-
-- Sekitar **75–80% putih** untuk latar utama, ruang kosong, dan permukaan halaman.
-- Sekitar **15–20% navy** untuk identitas, heading, navigasi, tombol utama, tautan penting, dan bidang penekanan.
-- Abu-abu netral dan biru-keabu-abuan sangat pucat untuk teks sekunder, border, serta latar pembeda section.
-- Tidak menggunakan emas atau warna aksen cerah sebagai identitas utama. Warna foto asli sekolah tetap menjadi sumber variasi visual alami.
-
-Proporsi ini adalah pedoman komposisi, bukan aturan matematis setiap halaman.
-
-### Palet warna
-
-| Token | Nilai | Fungsi |
+| Peran | Nilai | Fungsi |
 |---|---|---|
-| Navy 950 | `#0B1F3A` | Warna identitas utama, tombol, heading penting |
-| Navy 900 | `#102B4F` | Variasi navy untuk bidang gelap dan hover |
-| Navy 800 | `#183B5B` | Variasi navy sekunder |
-| Navy 700 | `#244B6B` | Tautan dan aksen interaktif |
-| Neutral 50 | `#F7F9FC` | Latar section yang sangat lembut |
-| Neutral 100 | `#EDF2F7` | Latar kartu atau bidang pembeda |
-| Text | `#14243A` | Teks utama |
-| Muted | `#687789` | Teks sekunder |
-| Border | `#E3E9F0` | Garis dan pemisah |
-| White | `#FFFFFF` | Latar dominan dan permukaan utama |
+| Utama | `#0B2A5B` | Identitas, heading penting, tombol utama |
+| Gelap | `#061A3D` | Footer, overlay, bidang kontras |
+| Aksen/hover | `#1D4ED8` | Hover tautan dan elemen interaktif |
+| Latar | `#FFFFFF` | Latar utama |
+| Latar lembut | `#F4F7FC` | Section pembeda dan permukaan lembut |
+| Teks | `#1F2937` | Teks utama |
+| Teks sekunder | `#64748B` | Keterangan dan metadata |
+| Border | `#E5EAF1` | Garis pemisah |
 
-### Aturan pemakaian
-
-- Putih menjadi warna latar default; gunakan bidang navy secara terarah untuk header/footer, CTA, atau section khusus.
-- Navy digunakan konsisten untuk logo/identitas, heading, tombol utama, navigasi aktif, dan tautan penting.
-- Hindari gradient warna-warni, banyak warna tombol, aksen emas, atau kartu dengan warna berbeda-beda.
-- Gunakan abu-abu netral untuk membedakan section tanpa membuat halaman terlihat belang.
-- Foto asli sekolah menjadi elemen visual utama. Jangan menambahkan ornamen hanya untuk memenuhi ruang.
-- Pastikan kontras teks dan tombol tetap nyaman dibaca.
+Aturan pemakaian:
+- Putih menjadi latar dominan.
+- Biru tua menjadi identitas utama pada logo, heading, navigasi, tombol CTA, footer, dan bagian penting.
+- Biru aksen hanya untuk hover/focus/tautan aktif.
+- Hindari merah, emas, warna neon, serta gradient berwarna-warni.
+- Abu-abu dan biru-keabu-abuan sangat pucat hanya untuk hierarki permukaan.
+- Foto yang digunakan harus berasal dari pihak sekolah atau diunggah oleh pengelola. Jangan menggunakan foto stok sekolah lain atau gambar generatif sebagai pengganti dokumentasi sekolah.
 
 ## 3. Tipografi
 
-Font yang sudah digunakan proyek dipertahankan agar perubahan tetap konsisten dan tidak menambah ketergantungan baru:
+- **Judul:** Plus Jakarta Sans, bobot 700–800.
+- **Isi dan antarmuka:** Inter, bobot utama 400–500.
 
-- **Manrope:** heading, judul hero, judul kartu, angka atau label yang perlu penekanan.
-- **DM Sans:** paragraf, navigasi, formulir, tombol, metadata, dan teks antarmuka.
+| Elemen | Desktop | Mobile |
+|---|---:|---:|
+| H1 | 56 px | 34 px |
+| H2 | 36 px | 26 px |
+| H3 | 22 px | 20 px |
+| Isi | 16 px | 16 px |
+| Line-height isi | 1.6 | 1.6 |
 
-Skala tipografi desktop:
-
-| Peran | Ukuran acuan | Berat | Penggunaan |
-|---|---:|---:|---|
-| Display/Hero | 42–70 px, responsif | 700–800 | Satu pesan utama halaman |
-| H1 halaman | 36–56 px | 700–800 | Judul halaman internal |
-| H2 section | 32–48 px | 700–800 | Judul bagian |
-| H3 | 20–24 px | 650–700 | Judul kartu/subbagian |
-| Body | 16 px | 400–500 | Paragraf utama |
-| Small | 14 px | 400–500 | Metadata dan keterangan |
-| Label | 12 px | 600–700 | Kategori dan label pendek |
-
-Aturan:
-- Paragraf utama menggunakan line-height sekitar 1.65–1.8.
-- Heading menggunakan line-height sekitar 1.1–1.25.
-- Hindari paragraf panjang dengan lebar penuh; batasi lebar bacaan sekitar 60–75 karakter.
-- Jangan menggunakan huruf kapital dan letter-spacing lebar untuk paragraf biasa.
-- Pada ponsel, pertahankan body text minimal sekitar 15–16 px.
+Judul menggunakan line-height sekitar 1.1–1.25. Teks isi tetap terbaca dan tidak menggunakan tracking lebar. Semua ukuran heading harus responsif dan tidak membuat judul meluber pada lebar layar kecil.
 
 ## 4. Grid, ruang, dan komposisi
 
@@ -98,18 +69,27 @@ Aturan:
 
 ### Header dan navigasi
 
-- Header sticky dengan tinggi sekitar 76–84 px di desktop.
-- Logo dan nama sekolah terlihat jelas.
-- Navigasi desktop ringkas; kelompok halaman menggunakan dropdown bila diperlukan.
-- CTA utama adalah **Informasi SPMB** atau **Daftar SPMB**, sesuai periode penerimaan.
-- Pada ponsel, navigasi berubah menjadi menu yang mudah dijangkau dan tidak menutupi konten secara membingungkan.
+- Navbar sticky, latar putih.
+- Bayangan halus muncul setelah halaman digulir.
+- Menu desktop menggunakan dropdown untuk kelompok Tentang Kami, Program, dan Informasi.
+- Di ponsel, navigasi berubah menjadi hamburger; dropdown terbuka di dalam panel navigasi.
+- CTA utama bertuliskan **SPMB** dan menggunakan biru tua.
+- Item navigasi yang halamannya belum siap tidak boleh menjadi tautan mati; tandai sebagai belum aktif sampai halaman internal dibuat.
+
+### Footer
+
+- Latar biru gelap `#061A3D`.
+- Kolom identitas, menu utama, kategori informasi, dan kontak.
+- Cantumkan alamat, WhatsApp, email, Instagram, serta tautan pencarian Google Maps.
+- Kontak yang belum diberikan harus tetap berupa placeholder seperti `[NOMOR WHATSAPP SEKOLAH]`, bukan nomor atau akun rekaan.
 
 ### Tombol
 
-- Tombol utama: latar navy/biru, teks putih, kontras jelas.
-- Tombol sekunder: latar putih/transparan dengan border.
+- Tombol utama: latar `#0B2A5B`, teks putih.
+- Hover/focus menggunakan `#1D4ED8`.
+- Tombol sekunder: latar putih dengan border abu-abu/biru.
 - Tinggi area klik minimal 44 px.
-- Label tombol berupa tindakan yang spesifik, misalnya “Lihat Program TLM”, “Baca Informasi SPMB”, atau “Hubungi Sekolah”.
+- Label tombol berupa tindakan yang spesifik, misalnya “Daftar Sekarang”, “Lihat Jurusan”, atau “Informasi SPMB”.
 
 ### Kartu
 
@@ -221,4 +201,4 @@ Ketentuan:
 
 ## 12. Batas tahap ini
 
-Tahap 1 menetapkan bahasa desain dan standar UX. Perubahan layout homepage, pembangunan halaman internal, fitur pencarian/filter, serta perluasan Pages CMS dilakukan pada tahap implementasi berikutnya. Token CSS sudah disediakan sebagai fondasi dan alias warna lama tetap dipertahankan untuk menjaga tampilan saat ini.
+Tahap 1 mencakup sistem warna dan tipografi, navbar sticky dengan dropdown desktop/hamburger mobile, serta footer berkolom. Tahap 2 membangun homepage sesuai urutan konten. Tahap 3 membangun halaman internal dan mengaktifkan tautan yang saat ini ditandai belum tersedia. Token CSS sudah disediakan sebagai fondasi dan alias warna lama tetap dipertahankan untuk menjaga tampilan saat ini.

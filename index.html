@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1f3a">
+  <meta name="theme-color" content="#0B2A5B">
   <meta name="description" content="Website resmi SMK Analis Kesehatan Jember. Kenali profil sekolah, program keahlian TLM, ASKEP, DKV, fasilitas, berita, dan informasi SPMB.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SMK Analis Kesehatan Jember | Skills, Dreams and Actions">
@@ -41,11 +41,47 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
         <a href="#top" class="nav-link active">Beranda</a>
-        <a href="#profil" class="nav-link">Profil</a>
-        <a href="#program" class="nav-link">Program Keahlian</a>
-        <a href="#galeri" class="nav-link">Fasilitas</a>
-        <a href="#berita" class="nav-link">Informasi</a>
-        <a href="#spmb" class="nav-cta">Informasi SPMB <span aria-hidden="true">↗</span></a>
+
+        <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="aboutDropdown">
+            Tentang Kami <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="dropdown-panel" id="aboutDropdown">
+            <a class="dropdown-item" href="#profil">Profil</a>
+            <a class="dropdown-item" href="#profil">Visi Misi</a>
+            <span class="dropdown-item is-pending" aria-disabled="true">Hubungan Industri <small>Tahap 3</small></span>
+            <span class="dropdown-item is-pending" aria-disabled="true">Prestasi <small>Tahap 3</small></span>
+            <a class="dropdown-item" href="#galeri">Fasilitas</a>
+            <span class="dropdown-item is-pending" aria-disabled="true">Profil Guru <small>Tahap 3</small></span>
+            <span class="dropdown-item is-pending" aria-disabled="true">Akomodasi <small>Tahap 3</small></span>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="programDropdown">
+            Program <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="dropdown-panel" id="programDropdown">
+            <a class="dropdown-item" href="#program">Profil Jurusan</a>
+            <span class="dropdown-item is-pending" aria-disabled="true">Ekstrakurikuler <small>Tahap 3</small></span>
+            <a class="dropdown-item" href="#keunggulan">Program Karakter</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="infoDropdown">
+            Informasi <span class="dropdown-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="dropdown-panel" id="infoDropdown">
+            <a class="dropdown-item" href="#berita">Berita</a>
+            <span class="dropdown-item is-pending" aria-disabled="true">Pengumuman Kelulusan <small>Tahap 3</small></span>
+            <span class="dropdown-item is-pending" aria-disabled="true">Penerapan K3 <small>Tahap 3</small></span>
+          </div>
+        </div>
+
+        <a href="#galeri" class="nav-link">Lab Tour</a>
+        <span class="nav-link nav-upcoming" aria-disabled="true" title="Akan diaktifkan pada tahap halaman internal">Trial Class <small>Tahap 3</small></span>
+        <a href="#spmb" class="nav-cta">SPMB <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -268,17 +304,64 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-main">
-      <a href="#top" class="brand brand-footer" aria-label="Kembali ke beranda SMK Analis Kesehatan Jember">
-        <img src="./assets/images/logo-sekolah.webp" alt="" class="brand-mark">
-        <span class="brand-copy"><strong>SMK ANALIS KESEHATAN</strong><small>JEMBER</small></span>
-      </a>
-      <p>Skills, Dreams and Actions.</p>
-      <a href="#top" class="back-top">KEMBALI KE ATAS ↑</a>
+    <div class="container footer-grid">
+      <div class="footer-brand-column">
+        <a href="#top" class="brand brand-footer" aria-label="Kembali ke beranda SMK Analis Kesehatan Jember">
+          <img src="./assets/images/logo-sekolah.webp" alt="" class="brand-mark">
+          <span class="brand-copy"><strong>SMK ANALIS KESEHATAN</strong><small>JEMBER</small></span>
+        </a>
+        <p class="footer-tagline">Skills, Dreams and Actions.</p>
+        <p class="footer-description">Informasi resmi mengenai sekolah, program keahlian, kegiatan, fasilitas, dan penerimaan peserta didik baru.</p>
+      </div>
+
+      <div class="footer-column">
+        <h2>Menu Utama</h2>
+        <a href="#top">Beranda</a>
+        <a href="#profil">Tentang Kami</a>
+        <a href="#program">Program Keahlian</a>
+        <a href="#galeri">Fasilitas & Lab Tour</a>
+        <a href="#berita">Informasi Sekolah</a>
+        <a href="#spmb">SPMB</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Kategori Informasi</h2>
+        <a href="#berita">Berita Sekolah</a>
+        <a href="#berita">Pengumuman</a>
+        <a href="#berita">Agenda Kegiatan</a>
+        <a href="#keunggulan">Program Karakter</a>
+        <a href="#spmb">Informasi Pendaftaran</a>
+      </div>
+
+      <div class="footer-column footer-contact">
+        <h2>Hubungi Kami</h2>
+        <div class="footer-contact-item">
+          <span>ALAMAT</span>
+          <p id="footerAddress">[ALAMAT LENGKAP SEKOLAH]</p>
+        </div>
+        <div class="footer-contact-item">
+          <span>WHATSAPP</span>
+          <span id="footerWhatsappPlaceholder">[NOMOR WHATSAPP SEKOLAH]</span>
+          <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener" hidden>WhatsApp Sekolah ↗</a>
+        </div>
+        <div class="footer-contact-item">
+          <span>EMAIL</span>
+          <span id="footerEmailPlaceholder">[EMAIL SEKOLAH]</span>
+          <a id="footerEmailLink" href="#" hidden>Email Sekolah ↗</a>
+        </div>
+        <div class="footer-contact-item">
+          <span>MEDIA SOSIAL</span>
+          <span id="footerInstagramPlaceholder">[AKUN INSTAGRAM SEKOLAH]</span>
+          <a id="footerInstagramLink" href="#" target="_blank" rel="noopener" hidden>Instagram Sekolah ↗</a>
+        </div>
+        <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&query=SMK%20Analis%20Kesehatan%20Jember" target="_blank" rel="noopener">Cari lokasi di Google Maps ↗</a>
+      </div>
     </div>
+
     <div class="container footer-bottom">
       <span>© <span id="currentYear"></span> SMK Analis Kesehatan Jember.</span>
-      <span>Website resmi sekolah.</span>
+      <span>Skills, Dreams and Actions.</span>
+      <a href="#top" class="back-top">Kembali ke atas ↑</a>
     </div>
   </footer>
 
