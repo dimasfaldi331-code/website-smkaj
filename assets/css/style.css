@@ -15,3 +15,146 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 .program-image{height:135px;overflow:hidden;margin:-7px 0 20px;border-radius:3px;background:#edf3f8;position:relative;z-index:1}.program-image img{width:100%;height:100%;object-fit:cover}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gallery-card{margin:0;background:#f3f6f9;position:relative;overflow:hidden;min-height:210px}.gallery-card img{width:100%;height:230px;object-fit:cover;transition:transform .45s}.gallery-card:hover img{transform:scale(1.04)}.gallery-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:35px 15px 14px;color:#fff;background:linear-gradient(transparent,rgba(7,24,46,.85));display:flex;flex-direction:column;gap:3px}.gallery-card figcaption span{font-size:8px;color:#e1bd7b;letter-spacing:.14em}.gallery-card figcaption strong{font:600 12px 'Manrope'}.gallery-card figcaption small{font-size:9px;color:#c3d0de}@media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}.gallery-card{min-height:170px}.gallery-card img{height:180px}}@media(max-width:420px){.gallery-grid{grid-template-columns:1fr 1fr}.gallery-card img{height:150px}}
+
+
+/* ===== Tipografi: lebih besar, nyaman dibaca, dan seimbang ===== */
+body{font-size:16px;line-height:1.72}
+.topline{font-size:11px}
+.brand-copy strong{font-size:12px}
+.brand-copy small{font-size:10px}
+.main-nav{gap:25px}
+.nav-link{font-size:13px}
+.nav-cta{font-size:12px;padding:13px 18px}
+.eyebrow,.section-kicker{font-size:11px;letter-spacing:.14em}
+.hero-copy h1{font-size:clamp(43px,5.1vw,68px);line-height:1.13}
+.hero-description{font-size:17px;line-height:1.8}
+.button{font-size:13px;padding:14px 21px}
+.hero-note strong{font-size:12px}
+.hero-note small{font-size:11px}
+.visual-caption{font-size:9px}
+.floating-card strong{font-size:11px}
+.floating-card small{font-size:10px}
+.hero-bottom-inner{font-size:10px}
+.quick-kicker{font-size:10px}
+.quick-intro strong{font-size:20px}
+.quick-number{font-size:11px}
+.quick-item strong{font-size:13px}
+.quick-item small{font-size:11px}
+.section-side-label{font-size:10px}
+.section h2,.contact-grid h2{font-size:clamp(34px,3.8vw,48px);line-height:1.22}
+.section-intro{font-size:15px;line-height:1.8}
+.about-quote-card p{font-size:18px;line-height:1.72}
+.quote-footer{font-size:9px}
+.point-index{font-size:12px}
+.point-item h3{font-size:16px}
+.point-item p{font-size:14px;line-height:1.75}
+.section-topline>p{font-size:14px;line-height:1.8}
+.program-label{font-size:10px;letter-spacing:.15em}
+.program-card h3{font-size:23px;line-height:1.35}
+.program-card p{font-size:14px;line-height:1.8}
+.text-link{font-size:12px}
+.program-footnote{font-size:12px}
+.values-copy>p{font-size:14px;line-height:1.85}
+.value-row>span{font-size:11px}
+.value-row strong{font-size:16px}
+.value-row small{font-size:13px;line-height:1.6}
+.news-meta{font-size:10px}
+.news-card h3{font-size:19px;line-height:1.45}
+.news-card p{font-size:14px;line-height:1.75}
+.news-read{font-size:12px}
+.empty-state strong{font-size:16px}
+.empty-state p{font-size:13px;line-height:1.7}
+.spmb-tag{font-size:10px}
+.spmb-content h2{font-size:clamp(35px,4vw,50px)}
+.spmb-content>p{font-size:14px;line-height:1.8}
+.spmb-note{font-size:9px}
+.contact-lead{font-size:14px;line-height:1.85}
+.contact-row small{font-size:9px}
+.contact-row strong,.contact-row a{font-size:14px}
+.contact-admin-note{font-size:11px;line-height:1.7}
+.footer-main>p{font-size:13px}
+.back-top{font-size:10px}
+.footer-bottom{font-size:10px}
+.toast{font-size:13px}
+.program-image{height:155px}
+
+/* Penyesuaian tablet */
+@media(max-width:980px){
+  .main-nav{gap:16px}
+  .nav-link{font-size:12.5px}
+  .brand{min-width:205px}
+  .brand-copy strong{font-size:11px}
+  .hero-copy h1{font-size:clamp(40px,5.4vw,58px)}
+  .section h2,.contact-grid h2{font-size:clamp(32px,4vw,43px)}
+}
+
+/* Penyesuaian ponsel */
+@media(max-width:760px){
+  body{font-size:15.5px;line-height:1.7}
+  .brand-copy strong{font-size:11px}
+  .brand-copy small{font-size:9.5px}
+  .nav-link{font-size:15px;padding:13px 3px}
+  .nav-cta{font-size:13px}
+  .eyebrow,.section-kicker{font-size:10.5px}
+  .hero-copy h1{font-size:clamp(40px,9.2vw,55px);line-height:1.14}
+  .hero-description{font-size:16px;line-height:1.75}
+  .button{font-size:13px;padding:13px 16px}
+  .hero-note strong{font-size:12px}
+  .hero-note small{font-size:11px}
+  .hero-bottom-inner{font-size:10px}
+  .quick-kicker{font-size:9.5px}
+  .quick-intro strong{font-size:18px}
+  .quick-item strong{font-size:12px}
+  .quick-item small{font-size:10px;line-height:1.45}
+  .quick-number{font-size:10px}
+  .section{padding:78px 0}
+  .section-side-label{font-size:10px}
+  .section h2,.contact-grid h2{font-size:clamp(31px,7.8vw,38px);line-height:1.22}
+  .section-intro{font-size:15px;line-height:1.8}
+  .about-quote-card p{font-size:16px;line-height:1.7}
+  .quote-footer{font-size:9px}
+  .point-item h3{font-size:15px}
+  .point-item p{font-size:13.5px}
+  .section-topline>p{font-size:14px;line-height:1.8}
+  .program-card{padding:25px}
+  .program-label{font-size:10px}
+  .program-card h3{font-size:22px}
+  .program-card p{font-size:14px;line-height:1.75}
+  .text-link{font-size:12.5px}
+  .program-footnote{font-size:11.5px;line-height:1.65}
+  .values-copy>p{font-size:14px}
+  .value-row strong{font-size:15px}
+  .value-row small{font-size:12.5px}
+  .news-meta{font-size:9.5px}
+  .news-card h3{font-size:18px}
+  .news-card p{font-size:14px}
+  .empty-state strong{font-size:15px}
+  .empty-state p{font-size:13px}
+  .spmb-tag{font-size:9.5px;line-height:1.6}
+  .spmb-content h2{font-size:37px}
+  .spmb-content>p{font-size:14px;line-height:1.8}
+  .spmb-note{font-size:9px}
+  .contact-lead{font-size:14.5px}
+  .contact-row small{font-size:9px}
+  .contact-row strong,.contact-row a{font-size:14px}
+  .contact-admin-note{font-size:11px}
+  .footer-main>p{font-size:12px}
+  .footer-bottom{font-size:10px}
+  .program-image{height:170px}
+}
+
+/* Ponsel kecil: tetap terbaca tanpa membuat layout sesak */
+@media(max-width:420px){
+  body{font-size:15px}
+  .brand-copy strong{font-size:10px}
+  .hero-copy h1{font-size:clamp(38px,9.4vw,43px)}
+  .hero-description{font-size:15.5px}
+  .quick-intro strong{font-size:17px}
+  .quick-item strong{font-size:11.5px}
+  .quick-item small{font-size:9.5px}
+  .section h2,.contact-grid h2{font-size:30px}
+  .program-card h3{font-size:21px}
+  .program-card p{font-size:13.5px}
+  .spmb-content h2{font-size:34px}
+  .contact-lead{font-size:14px}
+}
