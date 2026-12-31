@@ -20,27 +20,42 @@ Prioritas desain adalah **jelas, terpercaya, mudah dipindai, mudah digunakan di 
 
 ### Konsep
 
-**Clinical Precision, Creative Growth** menggabungkan kesan rapi, teliti, dan terpercaya dari bidang layanan kesehatan dengan energi kreatif program DKV.
+**Clean White + Deep Navy** menjadi identitas visual utama SMAKES. Arah ini mengambil prinsip minimalisme dari referensi yang disukai: latar putih yang dominan, satu warna identitas yang kuat, tipografi tegas, serta komposisi yang rapi. Warna merah pada referensi tidak diikuti; identitas SMAKES menggunakan biru tua/navy.
+
+Karakter yang ingin ditampilkan adalah profesional, bersih, terpercaya, modern, dan tetap ramah bagi calon peserta didik. Bidang kesehatan dan DKV diperkenalkan melalui fotografi, konten, dan ilustrasi yang relevan—bukan dengan menambah banyak warna aksen.
+
+### Prinsip proporsi warna
+
+- Sekitar **75–80% putih** untuk latar utama, ruang kosong, dan permukaan halaman.
+- Sekitar **15–20% navy** untuk identitas, heading, navigasi, tombol utama, tautan penting, dan bidang penekanan.
+- Abu-abu netral dan biru-keabu-abuan sangat pucat untuk teks sekunder, border, serta latar pembeda section.
+- Tidak menggunakan emas atau warna aksen cerah sebagai identitas utama. Warna foto asli sekolah tetap menjadi sumber variasi visual alami.
+
+Proporsi ini adalah pedoman komposisi, bukan aturan matematis setiap halaman.
 
 ### Palet warna
 
 | Token | Nilai | Fungsi |
 |---|---|---|
-| Brand 950 | `#0B1F3A` | Navy utama, judul, header, footer |
-| Brand 900 | `#102B4F` | Navy sekunder dan bidang gelap |
-| Brand 800 | `#173C68` | Hover, aksen gelap, elemen navigasi |
-| Brand 700 | `#245A8C` | Tautan dan elemen interaktif |
-| Brand 600 | `#2764A5` | Tombol utama dan aksen biru |
-| Brand 100 | `#E8F1F9` | Latar kartu/section biru muda |
-| Brand 50 | `#F5F8FC` | Latar lembut |
-| Accent 500 | `#D6AD62` | Aksen emas seperlunya |
-| Accent 100 | `#F4E6C9` | Latar aksen lembut |
+| Navy 950 | `#0B1F3A` | Warna identitas utama, tombol, heading penting |
+| Navy 900 | `#102B4F` | Variasi navy untuk bidang gelap dan hover |
+| Navy 800 | `#183B5B` | Variasi navy sekunder |
+| Navy 700 | `#244B6B` | Tautan dan aksen interaktif |
+| Neutral 50 | `#F7F9FC` | Latar section yang sangat lembut |
+| Neutral 100 | `#EDF2F7` | Latar kartu atau bidang pembeda |
 | Text | `#14243A` | Teks utama |
 | Muted | `#687789` | Teks sekunder |
 | Border | `#E3E9F0` | Garis dan pemisah |
-| Surface | `#FFFFFF` | Permukaan utama |
+| White | `#FFFFFF` | Latar dominan dan permukaan utama |
 
-**Aturan pemakaian:** navy dan putih menjadi identitas dominan. Biru digunakan untuk aksi dan penekanan. Emas hanya aksen kecil—bukan warna latar besar atau warna semua tombol. Pastikan teks selalu memiliki kontras yang memadai.
+### Aturan pemakaian
+
+- Putih menjadi warna latar default; gunakan bidang navy secara terarah untuk header/footer, CTA, atau section khusus.
+- Navy digunakan konsisten untuk logo/identitas, heading, tombol utama, navigasi aktif, dan tautan penting.
+- Hindari gradient warna-warni, banyak warna tombol, aksen emas, atau kartu dengan warna berbeda-beda.
+- Gunakan abu-abu netral untuk membedakan section tanpa membuat halaman terlihat belang.
+- Foto asli sekolah menjadi elemen visual utama. Jangan menambahkan ornamen hanya untuk memenuhi ruang.
+- Pastikan kontras teks dan tombol tetap nyaman dibaca.
 
 ## 3. Tipografi
 

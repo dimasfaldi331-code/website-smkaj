@@ -1,22 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{
-  /* Brand palette — SMKAJ */
+  /* Brand palette — putih dominan + navy SMAKES */
   --brand-950:#0b1f3a;
   --brand-900:#102b4f;
-  --brand-800:#173c68;
-  --brand-700:#245a8c;
-  --brand-600:#2764a5;
-  --brand-100:#e8f1f9;
-  --brand-50:#f5f8fc;
-  --accent-500:#d6ad62;
-  --accent-100:#f4e6c9;
+  --brand-800:#183b5b;
+  --brand-700:#244b6b;
+  --brand-600:#0b1f3a;
+  --brand-100:#edf2f7;
+  --brand-50:#f7f9fc;
+
   /* UI colors */
   --color-text:#14243a;
   --color-muted:#687789;
   --color-surface:#ffffff;
   --color-surface-soft:#f7f9fc;
   --color-border:#e3e9f0;
-  --color-focus:#2f74b5;
+  --color-focus:#0b1f3a;
+  --color-accent:#0b1f3a;
+  --color-accent-soft:#eaf0f5;
+
   /* Typography */
   --font-display:'Manrope',Arial,sans-serif;
   --font-body:'DM Sans',Arial,sans-serif;
@@ -27,6 +29,7 @@
   --type-body:1rem;
   --type-small:.875rem;
   --type-label:.75rem;
+
   /* Spacing scale */
   --space-1:.25rem;
   --space-2:.5rem;
@@ -40,20 +43,24 @@
   --space-16:4rem;
   --space-20:5rem;
   --space-24:6rem;
+
   /* Shape, elevation, and motion */
   --radius-sm:.5rem;
   --radius-md:.875rem;
   --radius-lg:1.375rem;
   --radius-pill:999px;
-  --shadow-card:0 12px 32px rgba(10,31,58,.08);
-  --shadow-floating:0 20px 48px rgba(10,31,58,.14);
+  --shadow-card:0 12px 32px rgba(10,31,58,.06);
+  --shadow-floating:0 20px 48px rgba(10,31,58,.10);
   --motion-fast:160ms ease;
   --motion-standard:220ms ease;
-  --focus-outline:0 0 0 3px rgba(47,116,181,.28);
+  --focus-outline:0 0 0 3px rgba(11,31,58,.20);
+
   /* Layout */
   --layout-container:1240px;
   --layout-gutter:clamp(20px,4vw,36px);
-  /* Backward-compatible aliases used by the current stylesheet */
+
+  /* Backward-compatible aliases for the current homepage.
+     The new redesign will use the white/navy tokens above. */
   --navy:#0b1f3a;
   --navy-2:#102b4f;
   --navy-3:#173c68;
