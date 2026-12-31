@@ -1375,3 +1375,26 @@ html { scroll-padding-top: 100px; }
 @media (max-width: 380px) {
   .hero-copy h1 { font-size: 27px; }
 }
+
+
+/* Make the school identity eyebrow more prominent; no decorative left rule */
+.hero-copy .eyebrow {
+  gap: 0;
+  color: #0B2A5B;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .hero-copy .eyebrow {
+    font-size: 12px;
+    letter-spacing: .09em;
+  }
+}
+@media (max-width: 380px) {
+  .hero-copy .eyebrow {
+    font-size: 11px;
+    letter-spacing: .07em;
+  }
+}
