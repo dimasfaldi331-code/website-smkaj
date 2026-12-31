@@ -1351,3 +1351,27 @@ html { scroll-padding-top: 100px; }
     padding: 0 20px;
   }
 }
+
+
+/* Homepage hero headline: fit the updated three-line school message */
+.hero-copy h1 {
+  max-width: 600px;
+  font-size: clamp(44px, 4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+@media (max-width: 1080px) {
+  .hero-copy h1 { font-size: clamp(42px, 5.3vw, 54px); }
+}
+@media (max-width: 640px) {
+  .hero-copy h1 {
+    max-width: 100%;
+    font-size: clamp(28px, 5.5vw, 34px);
+    line-height: 1.16;
+    letter-spacing: -.045em;
+  }
+}
+@media (max-width: 380px) {
+  .hero-copy h1 { font-size: 27px; }
+}
