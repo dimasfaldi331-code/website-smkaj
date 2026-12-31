@@ -1400,12 +1400,12 @@ html { scroll-padding-top: 100px; }
 }
 
 
-/* Hero refinement: stronger school label and tighter gap below floating header */
+/* Hero refinement: larger and more legible school identity label */
 .hero-copy .eyebrow {
-  font-size: 19px;
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: .10em;
-  line-height: 1.35;
+  letter-spacing: .08em;
+  line-height: 1.25;
   color: #0B2A5B;
 }
 .hero-grid {
@@ -1421,13 +1421,13 @@ html { scroll-padding-top: 100px; }
     padding-top: 12px;
   }
   .hero-copy .eyebrow {
-    font-size: 18px;
-    letter-spacing: .08em;
+    font-size: 21px;
+    letter-spacing: .06em;
   }
 }
 @media (max-width: 380px) {
   .hero-copy .eyebrow {
-    font-size: 16px;
-    letter-spacing: .06em;
+    font-size: 19px;
+    letter-spacing: .045em;
   }
 }
