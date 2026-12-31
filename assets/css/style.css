@@ -97,7 +97,7 @@ button { font: inherit; }
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   align-items: center; gap: clamp(40px, 6vw, 86px);
-  padding-top: clamp(58px, 7.5vw, 104px);
+  padding-top: clamp(29px, 3.75vw, 52px);
   padding-bottom: clamp(58px, 7vw, 92px);
 }
 .hero-copy { max-width: 590px; }
@@ -291,7 +291,7 @@ button { font: inherit; }
   .main-nav.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .nav-link { padding: 13px 2px; border-bottom: 1px solid #edf1f5; font-size: 14px; }
   .nav-cta { justify-content: center; margin-top: 14px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 42px; padding-top: 58px; padding-bottom: 54px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 42px; padding-top: 29px; padding-bottom: 54px; }
   .hero-copy { max-width: 700px; }
   .hero-copy h1 { max-width: 680px; font-size: clamp(42px, 8vw, 62px); }
   .hero-description { max-width: 620px; }
@@ -315,7 +315,7 @@ button { font: inherit; }
   .brand-mark { width: 43px; height: 43px; }
   .brand-copy strong { font-size: 10px; }
   .brand-copy small { font-size: 9px; }
-  .hero-grid { padding-top: 48px; gap: 33px; }
+  .hero-grid { padding-top: 24px; gap: 33px; }
   .hero-copy h1 { margin: 18px 0 15px; font-size: clamp(39px, 10vw, 52px); line-height: 1.1; }
   .hero-description { font-size: 15px; line-height: 1.8; }
   .hero-actions { gap: 9px; margin-top: 24px; }
