@@ -33,6 +33,7 @@
       </button>
 
       <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <div class="main-nav-links">
         <a href="#top" class="nav-link active">Beranda</a>
 
         <div class="nav-dropdown">
@@ -75,8 +76,23 @@
         <a href="#galeri" class="nav-link">Lab Tour</a>
         <span class="nav-link nav-upcoming" aria-disabled="true" title="Halaman akan dibuat pada tahap berikutnya">Trial Class</span>
         <a href="#spmb" class="nav-link nav-spmb">SPMB</a>
-      </nav>
-    </div>
+
+        </div>
+        <div class="header-actions" aria-label="Pilihan bahasa dan unduh informasi">
+          <div class="language-switch" role="group" aria-label="Pilihan bahasa">
+            <button type="button" class="language-option is-active" aria-pressed="true" aria-label="Bahasa Indonesia">ID</button>
+            <button type="button" class="language-option" disabled aria-disabled="true" aria-label="English version belum tersedia" title="Versi bahasa Inggris belum tersedia">EN</button>
+          </div>
+          <a class="download-info" href="./brosur.pdf" download="brosur.pdf" aria-label="Unduh Informasi sekolah dalam format PDF">
+            <span>Unduh Informasi</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M12 15V3"/>
+            </svg>
+          </a>
+        </div>
+      </nav>    </div>
   </header>
 
   <main id="main-content">
