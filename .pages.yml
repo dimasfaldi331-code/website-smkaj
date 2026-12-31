@@ -2,8 +2,8 @@ media:
   - name: uploads
     label: Foto & Media
     icon: Image01
-    input: assets/uploads
-    output: /assets/uploads
+    input: assets/images
+    output: /assets/images
     categories: [image]
     extensions: [jpg, jpeg, png, webp, svg]
     rename: safe
@@ -124,7 +124,7 @@ content:
         default: true
 
   - name: galeri
-    label: Galeri Sekolah (data siap dikelola)
+    label: Galeri Sekolah
     type: file
     path: data/gallery.json
     list: true
