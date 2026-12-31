@@ -131,9 +131,9 @@ button { font: inherit; }
 .hero-tagline small { margin-top: 3px; color: #8290a0; font-size: 11px; }
 
 .hero-visual { position: relative; padding: 0 0 26px 24px; }
-.hero-image-frame { position: relative; overflow: hidden; background: #edf2f7; }
-.hero-image-frame::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 6px; height: 100%; background: var(--navy); }
-.hero-art { width: 100%; height: clamp(330px, 38vw, 520px); object-fit: cover; object-position: center; }
+.hero-image-frame { position: relative; overflow: hidden; background: #ffffff; }
+.hero-image-frame::before { display: none; }
+.hero-art { width: 100%; height: clamp(330px, 38vw, 520px); object-fit: contain; object-position: center center; background: #ffffff; }
 .hero-image-caption { display: flex; justify-content: space-between; gap: 16px; padding-top: 13px; color: #687789; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
 .hero-index {
   position: absolute; right: 0; bottom: -3px; padding: 9px 13px;
