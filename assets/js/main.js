@@ -47,7 +47,8 @@
     setText('spmbDescription', data.spmb_description);
     setText('contactAddress', data.address || 'Jember, Jawa Timur');
 
-    setText('footerAddress', data.address || '[ALAMAT LENGKAP SEKOLAH]');
+    const footerAddressValue = typeof data.address === 'string' && data.address.trim() && data.address.trim().toLowerCase() !== 'jember, jawa timur' ? data.address : '[ALAMAT LENGKAP SEKOLAH]';
+    setText('footerAddress', footerAddressValue);
 
     const configureFooterLink = (key, placeholderId, linkId, href, label) => {
       const placeholder = document.getElementById(placeholderId);
@@ -65,7 +66,8 @@
     };
     const whatsappHref = safeUrl(data.whatsapp_url);
     const emailValue = typeof data.email === 'string' ? data.email.trim() : '';
-    const emailHref = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(emailValue) ? `mailto:${emailValue}` : '';
+    const emailValid = emailValue.includes('@') && emailValue.split('@')[1]?.includes('.');
+    const emailHref = emailValid ? `mailto:${emailValue}` : '';
     const instagramHref = safeUrl(data.instagram_url);
     configureFooterLink('whatsapp_url', 'footerWhatsappPlaceholder', 'footerWhatsappLink', whatsappHref, 'WhatsApp Sekolah ↗');
     configureFooterLink('email', 'footerEmailPlaceholder', 'footerEmailLink', emailHref, emailValue || 'Email Sekolah');
