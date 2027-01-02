@@ -1545,3 +1545,137 @@ html { scroll-padding-top: 100px; }
     padding-top: 15px;
   }
 }
+
+
+/* Homepage: why choose SMKAJ feature cards */
+.why-section { padding: 88px 0; background: #F3F4F6; }
+.why-container {
+  width: min(1152px, calc(100% - 48px));
+  margin-inline: auto;
+  font-family: 'Plus Jakarta Sans', var(--font-display), sans-serif;
+}
+.why-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+.why-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  color: #111827;
+  font: 800 36px/1.2 'Plus Jakarta Sans', var(--font-display), sans-serif;
+  letter-spacing: -.04em;
+}
+.why-title span:last-child { color: #0B2A5B; }
+.why-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 25px;
+  border: 1px solid #0B2A5B;
+  border-radius: 999px;
+  color: #fff;
+  background: #0B2A5B;
+  box-shadow: 0 8px 20px rgba(11, 42, 91, .16);
+  font: 700 14px/1 'Plus Jakarta Sans', var(--font-display), sans-serif;
+  transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.why-cta:hover {
+  transform: translateY(-2px);
+  background: #061A3D;
+  box-shadow: 0 12px 25px rgba(11, 42, 91, .22);
+}
+.why-cta svg { transition: transform .3s ease; }
+.why-cta:hover svg { transform: translateX(3px); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.why-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  border: 2px dashed #D1D5DB;
+  border-radius: 24px;
+  background: #fff;
+  color: #111827;
+  transition: background .3s ease, border-color .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.why-card:hover,
+.why-card:focus-visible {
+  border-color: #0B2A5B;
+  background: #0B2A5B;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(11, 42, 91, .14);
+}
+.why-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  color: #0B2A5B;
+  background: #F3F4F6;
+  transition: background .3s ease, color .3s ease;
+}
+.why-icon svg { width: 22px; height: 22px; }
+.why-card:hover .why-icon,
+.why-card:focus-visible .why-icon { color: #0B2A5B; background: #fff; }
+.why-card h3 {
+  margin: 0 30px 7px 0;
+  color: inherit;
+  font: 800 20px/1.35 'Plus Jakarta Sans', var(--font-display), sans-serif;
+  letter-spacing: -.025em;
+}
+.why-card p {
+  margin: 0;
+  color: #4B5563;
+  font: 400 14px/1.65 var(--font-body);
+  transition: color .3s ease;
+}
+.why-card:hover p,
+.why-card:focus-visible p { color: rgba(255,255,255,.84); }
+.why-arrow {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.why-card:hover .why-arrow,
+.why-card:focus-visible .why-arrow { opacity: 1; transform: translate(0, 0); }
+@media (max-width: 980px) {
+  .why-section { padding: 72px 0; }
+  .why-header { align-items: flex-start; flex-direction: column; gap: 22px; margin-bottom: 38px; }
+  .why-title { font-size: 32px; }
+  .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .why-container { width: calc(100% - 40px); }
+  .why-section { padding: 60px 0; }
+  .why-title { font-size: clamp(26px, 7vw, 30px); line-height: 1.22; }
+  .why-header { gap: 20px; margin-bottom: 30px; }
+  .why-grid { grid-template-columns: 1fr; gap: 16px; }
+  .why-card { min-height: 180px; padding: 22px; border-radius: 21px; }
+  .why-card h3 { font-size: 19px; }
+  .why-cta { min-height: 52px; padding: 0 22px; }
+}

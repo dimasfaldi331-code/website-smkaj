@@ -34,16 +34,18 @@
 
   function renderSettings(data) {
     if (!data || typeof data !== 'object') return;
-    document.title = data.page_title || 'SMK Analis Kesehatan Jember | Skills, Dreams and Actions';
+    document.title = document.body.dataset.pageTitle || data.page_title || 'SMK Analis Kesehatan Jember | Skills, Dreams and Actions';
     const description = document.querySelector('meta[name="description"]');
     if (description && data.meta_description) description.setAttribute('content', data.meta_description);
     setText('heroEyebrow', data.hero_eyebrow);
-    if (data.hero_title) document.getElementById('heroTitle').innerHTML = esc(data.hero_title).replace(/\n/g, '<br>');
+    const heroTitle = document.getElementById('heroTitle');
+    if (heroTitle && data.hero_title) heroTitle.innerHTML = esc(data.hero_title).replace(/\n/g, '<br>');
     setText('heroDescription', data.hero_description);
     if (data.about_heading) { const aboutHeading = document.getElementById('aboutHeading'); if (aboutHeading) aboutHeading.innerHTML = esc(data.about_heading).replace(/\n/g, '<br>'); }
     setText('aboutIntro', data.about_intro);
     setText('schoolVision', data.vision);
-    if (data.spmb_title) document.getElementById('spmbTitle').innerHTML = esc(data.spmb_title).replace(/\n/g, '<br>');
+    const spmbTitle = document.getElementById('spmbTitle');
+    if (spmbTitle && data.spmb_title) spmbTitle.innerHTML = esc(data.spmb_title).replace(/\n/g, '<br>');
     setText('spmbDescription', data.spmb_description);
     setText('contactAddress', data.address || 'Jember, Jawa Timur');
 
@@ -113,7 +115,7 @@
       const category = esc(program.category || 'PROGRAM KEAHLIAN');
       const description = esc(program.description || 'Informasi program keahlian akan diperbarui.');
       const image = program.image ? `<img src="${esc(assetUrl(program.image))}" alt="${title}" loading="lazy">` : '';
-      const href = safeUrl(program.link) || '#kontak';
+      const href = safeUrl(program.link) || './index.html#kontak';
       return `<article class="program-card ${classes[index % classes.length]}">
         <div class="program-card-top"><span class="program-index">${String(index + 1).padStart(2, '0')}</span><span class="program-symbol">${symbols[index % symbols.length]}</span></div>
         ${image ? `<div class="program-image">${image}</div>` : ''}
