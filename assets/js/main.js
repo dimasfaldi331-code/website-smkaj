@@ -32,6 +32,169 @@
     }
   };
 
+
+  // Reusable scroll-reveal helper. Content stays visible unless the observer is ready.
+  let revealObserver = null;
+  let revealActive = false;
+
+  function Reveal(element, { delay = 0 } = {}) {
+    if (!revealActive || !element || element.classList.contains('is-revealed')) return element;
+    element.classList.add('reveal');
+
+    const normalizedDelay = Number.isFinite(Number(delay)) ? Math.max(0, Number(delay)) : 0;
+    if (normalizedDelay > 0) element.dataset.revealDelay = String(normalizedDelay);
+
+    if (revealObserver) revealObserver.observe(element);
+    return element;
+  }
+
+  function revealElement(element, observer) {
+    if (element.classList.contains('is-revealed')) {
+      observer.unobserve(element);
+      return;
+    }
+
+    element.classList.add('is-revealed');
+    const delay = Math.max(0, Number(element.dataset.revealDelay || 0));
+
+    // WAAPI keeps the reveal animation independent from existing card hover transitions.
+    if (typeof element.animate === 'function') {
+      const animation = element.animate(
+        [
+          { opacity: 0, transform: 'translate3d(0, 40px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ],
+        {
+          duration: 700,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          delay,
+          fill: 'both'
+        }
+      );
+      animation.addEventListener('finish', () => animation.cancel(), { once: true });
+    }
+
+    observer.unobserve(element);
+  }
+
+  function initRevealAnimations() {
+    const motionPreference = window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+
+    // Never hide content for reduced-motion users or browsers without IntersectionObserver.
+    if ((motionPreference && motionPreference.matches) || !('IntersectionObserver' in window)) return;
+
+    try {
+      revealActive = true;
+      revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
+            revealElement(entry.target, observer);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      const mark = (selector, delay = 0) => {
+        document.querySelectorAll(selector).forEach(element => Reveal(element, { delay }));
+      };
+      const stagger = (selector, step = 100, start = 0) => {
+        document.querySelectorAll(selector).forEach((element, index) => {
+          Reveal(element, { delay: start + index * step });
+        });
+      };
+
+      // Hero: enter on page load. The site header is intentionally excluded.
+      mark('.hero-copy .eyebrow', 0);
+      mark('.hero-copy h1', 100);
+      mark('.hero-copy .hero-description', 200);
+      mark('.hero-copy .hero-actions', 300);
+      mark('.hero-copy .hero-tagline', 400);
+      mark('.hero-visual', 200);
+      stagger('.hero-bottom-inner > span:not(.bottom-divider)', 100, 400);
+
+      // Principal welcome.
+      mark('.principal-photo', 0);
+      mark('#principalWelcomeTitle', 0);
+      mark('.principal-title-rule', 100);
+      mark('.principal-subtitle', 100);
+      stagger('.principal-message p', 100, 200);
+      mark('.principal-signoff', 400);
+
+      // Why choose us.
+      mark('.why-title', 0);
+      mark('.why-cta', 100);
+      stagger('.why-card', 100);
+
+      // Partner marquee heading/note. Individual source cards are revealed by renderPartners().
+      mark('.partner-heading', 0);
+      mark('.partner-note', 200);
+
+      // Other homepage sections.
+      mark('.values-intro .section-kicker', 0);
+      mark('.values-intro h2', 100);
+      mark('.values-intro p', 200);
+      stagger('.value-item', 100);
+
+      mark('.section-news .section-heading > div', 0);
+      mark('.section-news .section-intro', 100);
+
+      mark('.spmb-tag', 0);
+      mark('.spmb-content h2', 100);
+      mark('.spmb-content p', 200);
+      mark('.spmb-actions', 300);
+      mark('.spmb-side', 200);
+
+      mark('.contact-copy .section-kicker', 0);
+      mark('.contact-copy h2', 100);
+      mark('.contact-copy p', 200);
+      stagger('.contact-row', 100);
+
+      // Program Keahlian page (separate page in this static site).
+      mark('.section-program .section-heading > div', 0);
+      mark('.section-program .section-intro', 100);
+      stagger('.program-card', 100);
+
+      // Optional alumni block: activates automatically if an alumni section is added later.
+      mark('#alumni .section-heading > div, .alumni-section .section-heading > div', 0);
+      mark('#alumni .section-intro, .alumni-section .section-intro', 100);
+      stagger('#alumni .alumni-card, .alumni-section .alumni-card', 100);
+
+      // Footer columns and bottom bar.
+      mark('.footer-brand-column', 0);
+      stagger('.footer-grid > .footer-column', 100, 100);
+      stagger('.footer-bottom > *', 100, 200);
+
+      // Activate the CSS hiding state only after the observer and targets are ready.
+      document.documentElement.classList.add('reveal-enabled');
+
+      if (motionPreference && motionPreference.addEventListener) {
+        motionPreference.addEventListener('change', event => {
+          if (event.matches) {
+            revealActive = false;
+            if (revealObserver) revealObserver.disconnect();
+            revealObserver = null;
+            document.documentElement.classList.remove('reveal-enabled');
+            document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-revealed'));
+          }
+        }, { once: true });
+      }
+    } catch (error) {
+      revealActive = false;
+      if (revealObserver) revealObserver.disconnect();
+      revealObserver = null;
+      document.documentElement.classList.remove('reveal-enabled');
+      console.warn('Scroll reveal dinonaktifkan:', error);
+    }
+  }
+
+  function staggerRevealChildren(container, selector, step = 100) {
+    if (!container) return;
+    container.querySelectorAll(selector).forEach((element, index) => {
+      Reveal(element, { delay: index * step });
+    });
+  }
+
   function renderSettings(data) {
     if (!data || typeof data !== 'object') return;
     document.title = document.body.dataset.pageTitle || data.page_title || 'SMK Analis Kesehatan Jember | Skills, Dreams and Actions';
@@ -123,6 +286,7 @@
         <a href="${esc(href)}" class="text-link" ${href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>Tanya program <span>→</span></a>
       </article>`;
     }).join('');
+    staggerRevealChildren(grid, '.program-card');
   }
 
   function renderNews(news) {
@@ -131,6 +295,7 @@
     const items = Array.isArray(news) ? news.filter(item => item && item.published !== false) : [];
     if (!items.length) {
       grid.innerHTML = `<div class="empty-state"><span class="empty-icon">▤</span><strong>Informasi sekolah akan hadir di sini.</strong><p>Pengelola dapat menambahkan berita dan kegiatan melalui dashboard konten.</p></div>`;
+      Reveal(grid.firstElementChild);
       return;
     }
     grid.innerHTML = items.slice(0, 6).map((item) => {
@@ -143,6 +308,7 @@
       const action = link ? `<a class="news-read" href="${esc(link)}" target="_blank" rel="noopener">Baca selengkapnya ↗</a>` : `<span class="news-read">Kabar SMKAJ</span>`;
       return `<article class="news-card"><div class="news-image">${image}</div><div class="news-body"><div class="news-meta"><span>${category}</span>${date ? `<span>•</span><time>${date}</time>` : ''}</div><h3>${title}</h3><p>${excerpt}</p>${action}</div></article>`;
     }).join('');
+    staggerRevealChildren(grid, '.news-card');
   }
 
   function renderPartners(partners) {
@@ -164,6 +330,7 @@
 
     originalGroup.innerHTML = cards;
     duplicateGroup.innerHTML = cards;
+    staggerRevealChildren(originalGroup, '.partner-logo-card');
 
     [originalGroup, duplicateGroup].forEach(group => {
       group.querySelectorAll('.partner-logo-card img').forEach(img => {
@@ -186,12 +353,17 @@
     const items = Array.isArray(gallery) ? gallery.filter(item => item && item.image) : [];
     if (!section || !grid || !items.length) return;
     section.hidden = false;
+    Reveal(section.querySelector('.section-heading > div'), { delay: 0 });
+    Reveal(section.querySelector('.section-intro'), { delay: 100 });
     grid.innerHTML = items.slice(0, 8).map((item, index) => {
       const title = esc(item.title || 'Kegiatan SMKAJ');
       const date = esc(item.date || '');
       return `<figure class="gallery-card"><img src="${esc(assetUrl(item.image))}" alt="${title}" loading="lazy"><figcaption><span>${String(index + 1).padStart(2, '0')}</span><strong>${title}</strong>${date ? `<small>${date}</small>` : ''}</figcaption></figure>`;
     }).join('');
+    staggerRevealChildren(grid, '.gallery-card');
   }
+
+  initRevealAnimations();
 
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');

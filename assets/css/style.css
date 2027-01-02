@@ -1815,3 +1815,16 @@ html { scroll-padding-top: 100px; }
   .partner-heading { margin-bottom: 22px; }
   .partner-logo-card { flex-basis: 192px; }
 }
+
+
+/* Scroll reveal: opacity/transform only, so the document layout does not move. */
+.reveal-enabled .reveal:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-enabled .reveal:not(.is-revealed) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
