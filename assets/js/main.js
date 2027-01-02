@@ -154,8 +154,11 @@
       const name = esc(partner.name || 'Mitra SMKAJ');
       const logo = partner.logo ? assetUrl(partner.logo) : '';
       return `<div class="partner-logo-card">
-        ${logo ? `<img src="${esc(logo)}" alt="Logo ${name}" loading="lazy" decoding="async">` : ''}
-        <span class="partner-logo-fallback" ${logo ? 'hidden' : ''}>${name}</span>
+        <div class="partner-logo-visual">
+          ${logo ? `<img src="${esc(logo)}" alt="Logo ${name}" loading="lazy" decoding="async">` : ''}
+          <span class="partner-logo-fallback" ${logo ? 'hidden' : ''}>Logo tidak tersedia</span>
+        </div>
+        <span class="partner-logo-name">${name}</span>
       </div>`;
     }).join('');
 
@@ -164,7 +167,7 @@
 
     [originalGroup, duplicateGroup].forEach(group => {
       group.querySelectorAll('.partner-logo-card img').forEach(img => {
-        const fallback = img.nextElementSibling;
+        const fallback = img.parentElement.querySelector('.partner-logo-fallback');
         img.addEventListener('error', () => {
           img.hidden = true;
           if (fallback) fallback.hidden = false;
