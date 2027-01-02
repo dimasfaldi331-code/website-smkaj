@@ -40,7 +40,7 @@
     setText('heroEyebrow', data.hero_eyebrow);
     if (data.hero_title) document.getElementById('heroTitle').innerHTML = esc(data.hero_title).replace(/\n/g, '<br>');
     setText('heroDescription', data.hero_description);
-    if (data.about_heading) document.getElementById('aboutHeading').innerHTML = esc(data.about_heading).replace(/\n/g, '<br>');
+    if (data.about_heading) { const aboutHeading = document.getElementById('aboutHeading'); if (aboutHeading) aboutHeading.innerHTML = esc(data.about_heading).replace(/\n/g, '<br>'); }
     setText('aboutIntro', data.about_intro);
     setText('schoolVision', data.vision);
     if (data.spmb_title) document.getElementById('spmbTitle').innerHTML = esc(data.spmb_title).replace(/\n/g, '<br>');
