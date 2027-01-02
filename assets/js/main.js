@@ -130,11 +130,12 @@
       mark('.partner-heading', 0);
       mark('.partner-note', 200);
 
-      // Other homepage sections.
-      mark('.values-intro .section-kicker', 0);
-      mark('.values-intro h2', 100);
-      mark('.values-intro p', 200);
-      stagger('.value-item', 100);
+      // Konsentrasi Keahlian section.
+      mark('.concentration-heading h2', 0);
+      mark('.concentration-heading p', 100);
+      mark('.concentration-tabs', 200);
+      mark('.concentration-visual', 0);
+      mark('.concentration-panels', 100);
 
       mark('.section-news .section-heading > div', 0);
       mark('.section-news .section-intro', 100);
@@ -186,6 +187,55 @@
       document.documentElement.classList.remove('reveal-enabled');
       console.warn('Scroll reveal dinonaktifkan:', error);
     }
+  }
+
+
+  function initConcentrationTabs() {
+    const tablist = document.querySelector('.concentration-tabs[role="tablist"]');
+    if (!tablist) return;
+
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"][data-concentration-tab]'));
+    if (!tabs.length) return;
+
+    const activateTab = (activeTab, moveFocus = false) => {
+      const activePanelId = activeTab.getAttribute('aria-controls');
+
+      tabs.forEach(tab => {
+        const isActive = tab === activeTab;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) {
+          const panelIsActive = tab.getAttribute('aria-controls') === activePanelId;
+          panel.classList.toggle('is-active', panelIsActive);
+          panel.setAttribute('aria-hidden', String(!panelIsActive));
+        }
+      });
+
+      if (moveFocus) activeTab.focus();
+    };
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => activateTab(tab));
+    });
+
+    tablist.addEventListener('keydown', event => {
+      const currentIndex = tabs.indexOf(document.activeElement);
+      if (currentIndex < 0) return;
+
+      let nextIndex = null;
+      if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = tabs.length - 1;
+
+      if (nextIndex !== null) {
+        event.preventDefault();
+        activateTab(tabs[nextIndex], true);
+      }
+    });
   }
 
   function staggerRevealChildren(container, selector, step = 100) {
@@ -363,6 +413,7 @@
     staggerRevealChildren(grid, '.gallery-card');
   }
 
+  initConcentrationTabs();
   initRevealAnimations();
 
   const menuToggle = document.getElementById('menuToggle');

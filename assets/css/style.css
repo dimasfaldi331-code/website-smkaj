@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Identitas utama SMKAJ */
@@ -1826,5 +1826,304 @@ html { scroll-padding-top: 100px; }
   .reveal-enabled .reveal:not(.is-revealed) {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+
+/* Konsentrasi Keahlian */
+.concentration-section {
+  padding: 76px 0 86px;
+  overflow: hidden;
+  background: #F3F4F6;
+  font-family: 'Plus Jakarta Sans', var(--font-display), sans-serif;
+}
+.concentration-container {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.concentration-heading {
+  margin: 0 auto 26px;
+  text-align: center;
+}
+.concentration-heading h2 {
+  margin: 0;
+  color: #111827;
+  font: 800 32px/1.25 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -.035em;
+}
+.concentration-heading p {
+  margin: 6px 0 0;
+  color: #111827;
+  font: 700 24px/1.35 'Plus Jakarta Sans', sans-serif;
+}
+.concentration-tabs {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 46px;
+  padding: 5px;
+  gap: 4px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, .045);
+}
+.concentration-tab {
+  display: inline-flex;
+  min-width: 116px;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 21px;
+  border: 0;
+  border-radius: 999px;
+  color: #6B7280;
+  background: transparent;
+  font: 700 13px/1 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.concentration-tab svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+}
+.concentration-tab:hover:not(.is-active) {
+  color: #0B2A5B;
+  background: #F3F4F6;
+}
+.concentration-tab.is-active {
+  color: #fff;
+  background: #0B2A5B;
+  box-shadow: 0 4px 10px rgba(11, 42, 91, .16);
+}
+.concentration-tab:focus-visible {
+  outline: 3px solid rgba(29, 78, 216, .35);
+  outline-offset: 3px;
+}
+.concentration-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: clamp(32px, 5.2vw, 64px);
+  align-items: center;
+}
+.concentration-visual {
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+.concentration-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  isolation: isolate;
+}
+.concentration-photo-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 18px;
+  left: 22px;
+  width: 86%;
+  height: 84%;
+  border: 2px dashed #B8C1CE;
+  border-radius: 24px;
+}
+.concentration-photo-block {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 88%;
+  height: 82%;
+  border-radius: 26px 26px 100px 26px;
+  background: #0B2A5B;
+}
+.concentration-photo-frame img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.concentration-panels {
+  display: grid;
+  min-width: 0;
+  align-items: stretch;
+}
+.concentration-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+.concentration-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.concentration-panel h3 {
+  margin: 0 0 10px;
+  color: #111827;
+  font: 800 20px/1.4 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -.025em;
+}
+.concentration-panel h3 span {
+  color: #0B2A5B;
+}
+.concentration-description {
+  margin: 0 0 22px;
+  color: #6B7280;
+  font: 500 14px/1.75 'Plus Jakarta Sans', sans-serif;
+}
+.concentration-competencies {
+  display: grid;
+  gap: 15px;
+}
+.concentration-competency {
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr);
+  gap: 13px;
+  align-items: center;
+}
+.concentration-competency-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border-radius: 50%;
+  color: #0B2A5B;
+  background: #E8EEF9;
+}
+.concentration-competency-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.concentration-competency h4 {
+  margin: 0 0 2px;
+  color: #111827;
+  font: 750 13px/1.4 'Plus Jakarta Sans', sans-serif;
+}
+.concentration-competency p {
+  margin: 0;
+  color: #6B7280;
+  font: 500 12px/1.55 'Plus Jakarta Sans', sans-serif;
+}
+.concentration-careers {
+  margin-top: 22px;
+}
+.concentration-careers strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #0B2A5B;
+  font: 800 13px/1.4 'Plus Jakarta Sans', sans-serif;
+}
+.concentration-careers ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.concentration-careers li {
+  position: relative;
+  padding-left: 13px;
+  color: #4B5563;
+  font: 500 11.5px/1.55 'Plus Jakarta Sans', sans-serif;
+}
+.concentration-careers li::before {
+  content: "";
+  position: absolute;
+  top: .58em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #0B2A5B;
+}
+.concentration-button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 23px;
+  padding: 0 22px;
+  border-radius: 999px;
+  color: #fff;
+  background: #0B2A5B;
+  font: 700 12px/1 'Plus Jakarta Sans', sans-serif;
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.concentration-button span {
+  font-size: 17px;
+  transition: transform .2s ease;
+}
+.concentration-button:hover {
+  transform: translateY(-2px);
+  background: #163B70;
+  box-shadow: 0 7px 16px rgba(11, 42, 91, .16);
+}
+.concentration-button:hover span { transform: translateX(3px); }
+
+@media (max-width: 820px) {
+  .concentration-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .concentration-visual {
+    justify-content: center;
+  }
+  .concentration-photo-frame {
+    width: min(430px, 100%);
+    height: 390px;
+  }
+  .concentration-panels { width: 100%; }
+}
+@media (max-width: 640px) {
+  .concentration-section { padding: 60px 0 68px; }
+  .concentration-container { width: calc(100% - 40px); }
+  .concentration-heading { margin-bottom: 22px; }
+  .concentration-heading h2 { font-size: 28px; }
+  .concentration-heading p { font-size: 19px; }
+  .concentration-tabs {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+  .concentration-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 43px;
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  .concentration-tab svg { width: 17px; height: 17px; }
+  .concentration-photo-frame { height: 330px; }
+  .concentration-photo-frame::before { top: 12px; left: 14px; }
+  .concentration-photo-block { border-bottom-right-radius: 76px; }
+  .concentration-panels { min-width: 0; }
+  .concentration-panel h3 { font-size: 19px; }
+  .concentration-description { font-size: 13px; margin-bottom: 19px; }
+  .concentration-competencies { gap: 13px; }
+  .concentration-competency { grid-template-columns: 40px minmax(0, 1fr); gap: 11px; }
+  .concentration-competency-icon { width: 40px; height: 40px; }
+  .concentration-careers { margin-top: 19px; }
+  .concentration-careers ul { gap: 6px 12px; }
+  .concentration-button { margin-top: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concentration-tab,
+  .concentration-panel,
+  .concentration-button,
+  .concentration-button span {
+    transition: none !important;
   }
 }

@@ -13,7 +13,7 @@
   <link rel="icon" type="image/webp" href="./assets/images/logo-sekolah.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="./assets/css/style.css?v=20270102-7">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20270102-8">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -58,7 +58,7 @@
           <div class="dropdown-panel" id="programDropdown">
             <a class="dropdown-item" href="./program.html">Profil Jurusan</a>
             <span class="dropdown-item is-pending" aria-disabled="true">Ekstrakurikuler <small>Segera hadir</small></span>
-            <a class="dropdown-item" href="#keunggulan">Program Karakter</a>
+            <a class="dropdown-item" href="#konsentrasi-keahlian">Konsentrasi Keahlian</a>
           </div>
         </div>
 
@@ -236,29 +236,109 @@
       <p class="partner-note">Bersama mitra, membuka ruang belajar dan pengalaman dunia kerja bagi peserta didik.</p>
     </section>
 
-    <section class="section section-values" id="keunggulan">
-      <div class="container values-layout">
-        <div class="values-intro">
-          <span class="section-kicker">03 / PROSES BELAJAR</span>
-          <h2>Bekal untuk terus belajar dan bertumbuh.</h2>
-          <p>Pengetahuan, keterampilan, dan karakter menjadi bagian penting dalam perjalanan pendidikan peserta didik.</p>
+    <section class="concentration-section" id="konsentrasi-keahlian" aria-labelledby="concentrationTitle">
+      <div class="concentration-container">
+        <header class="concentration-heading">
+          <h2 id="concentrationTitle">Program Keahlian</h2>
+          <p>di SMK Analis Kesehatan Jember</p>
+        </header>
+
+        <div class="concentration-tabs" role="tablist" aria-label="Pilih konsentrasi keahlian">
+          <button class="concentration-tab is-active" type="button" role="tab" id="tab-tlm" aria-selected="true" aria-controls="panel-tlm" tabindex="0" data-concentration-tab="tlm">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 4 4"/><path d="m9 2 4 4-3 3-4-4z"/><path d="m12 9 4 4"/><path d="M13 13a5 5 0 1 0 7 7"/><path d="M4 21h16"/><path d="M8 17h4"/><path d="M10 17v4"/></svg>
+            TLM
+          </button>
+          <button class="concentration-tab" type="button" role="tab" id="tab-askep" aria-selected="false" aria-controls="panel-askep" tabindex="-1" data-concentration-tab="askep">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/><path d="M4 12h4l2-3 3.2 6 2-3H20"/></svg>
+            ASKEP
+          </button>
+          <button class="concentration-tab" type="button" role="tab" id="tab-dkv" aria-selected="false" aria-controls="panel-dkv" tabindex="-1" data-concentration-tab="dkv">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3h1.4A4.5 4.5 0 0 0 22 10.2C22 6.2 17.5 3 12 3Z"/><path d="M7.5 10h.01M11 7.5h.01M15.5 8.5h.01M7.5 14.5h.01"/></svg>
+            DKV
+          </button>
         </div>
-        <div class="values-list">
-          <article class="value-item">
-            <span class="value-number">01</span>
-            <div><h3>Pengetahuan</h3><p>Membangun dasar pemahaman melalui proses belajar.</p></div>
-            <span class="value-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="value-item">
-            <span class="value-number">02</span>
-            <div><h3>Keterampilan</h3><p>Mengenali potensi dan mengembangkan kemampuan.</p></div>
-            <span class="value-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="value-item">
-            <span class="value-number">03</span>
-            <div><h3>Karakter</h3><p>Menumbuhkan tanggung jawab dan budi pekerti.</p></div>
-            <span class="value-arrow" aria-hidden="true">↗</span>
-          </article>
+
+        <div class="concentration-layout">
+          <div class="concentration-visual" aria-hidden="true">
+            <div class="concentration-photo-frame">
+              <div class="concentration-photo-block"></div>
+              <img src="./assets/images/foto-peserta-didik.webp" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+
+          <div class="concentration-panels">
+            <section class="concentration-panel is-active" id="panel-tlm" role="tabpanel" aria-labelledby="tab-tlm" aria-hidden="false" tabindex="0">
+              <h3><span>Teknologi</span> Laboratorium Medik</h3>
+              <p class="concentration-description">Program 3 tahun tentang dasar pemeriksaan laboratorium kesehatan.</p>
+              <div class="concentration-competencies">
+                <article class="concentration-competency">
+                  <span class="concentration-competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h14M7 8l-3 7h6L7 8Zm10 0-3 7h6l-3-7Z"/><path d="M8 21h8"/></svg></span>
+                  <div><h4>Hematologi</h4><p>Dasar pemeriksaan sampel darah.</p></div>
+                </article>
+                <article class="concentration-competency">
+                  <span class="concentration-competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg></span>
+                  <div><h4>Kimia Klinik</h4><p>Dasar pemeriksaan zat dalam tubuh.</p></div>
+                </article>
+                <article class="concentration-competency">
+                  <span class="concentration-competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8m0-14.2-2.8 2.8m-8.6 8.6-2.8 2.8"/></svg></span>
+                  <div><h4>Mikrobiologi dan Parasitologi</h4><p>Mengenali mikroorganisme dan parasit.</p></div>
+                </article>
+              </div>
+              <div class="concentration-careers">
+                <strong>Prospek Kerja:</strong>
+                <ul><li>Asisten laboratorium klinik</li><li>Staf administrasi laboratorium</li><li>Staf kendali mutu industri</li><li>Kuliah D3/D4 TLM</li></ul>
+              </div>
+              <a class="concentration-button" href="./program.html">Pelajari lebih lanjut <span aria-hidden="true">→</span></a>
+            </section>
+
+            <section class="concentration-panel" id="panel-askep" role="tabpanel" aria-labelledby="tab-askep" aria-hidden="true" tabindex="0">
+              <h3><span>Asisten</span> Keperawatan</h3>
+              <p class="concentration-description">Program 3 tahun untuk membantu perawatan pasien dan lansia.</p>
+              <div class="concentration-competencies">
+                <article class="concentration-competency">
+                  <span class="concentration-competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z"/><path d="M12 8v7m-3.5-3.5h7"/></svg></span>
+                  <div><h4>Kebutuhan Dasar</h4><p>Membantu kebersihan, makan, dan mobilisasi.</p></div>
+                </article>
+                <article class="concentration-competency">
+                  <span class="concentration-competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 21a7 7 0 0 1 14 0M4 4l2 2m14-2-2 2"/></svg></span>
+                  <div><h4>Perawatan Lansia</h4><p>Mendampingi lansia dengan empati.</p></div>
+                </article>
+                <article class="concentration-competency">
+                  <span class="concentration-competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><path d="M5.6 5.6 18.4 18.4M18.4 5.6 5.6 18.4"/></svg></span>
+                  <div><h4>Pertolongan Pertama</h4><p>Penanganan awal dan keselamatan kerja.</p></div>
+                </article>
+              </div>
+              <div class="concentration-careers">
+                <strong>Prospek Kerja:</strong>
+                <ul><li>Asisten perawat</li><li>Caregiver lansia atau anak</li><li>Kuliah keperawatan</li></ul>
+              </div>
+              <a class="concentration-button" href="./program.html">Pelajari lebih lanjut <span aria-hidden="true">→</span></a>
+            </section>
+
+            <section class="concentration-panel" id="panel-dkv" role="tabpanel" aria-labelledby="tab-dkv" aria-hidden="true" tabindex="0">
+              <h3><span>Desain Komunikasi</span> Visual</h3>
+              <p class="concentration-description">Program 3 tahun untuk berkarya lewat media visual.</p>
+              <div class="concentration-competencies">
+                <article class="concentration-competency">
+                  <span class="concentration-competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m7 16 3-4 2 2 3-5 3 7"/></svg></span>
+                  <div><h4>Desain Grafis</h4><p>Poster, logo, dan materi promosi.</p></div>
+                </article>
+                <article class="concentration-competency">
+                  <span class="concentration-competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4z"/><circle cx="12" cy="13.5" r="3.5"/><path d="m8 7 1.5-3h5L16 7"/></svg></span>
+                  <div><h4>Fotografi dan Videografi</h4><p>Mengambil dan menyunting gambar.</p></div>
+                </article>
+                <article class="concentration-competency">
+                  <span class="concentration-competency-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m9 10 6 4-6 4z"/><path d="M8 2h8"/></svg></span>
+                  <div><h4>Konten Digital</h4><p>Konten untuk media sosial.</p></div>
+                </article>
+              </div>
+              <div class="concentration-careers">
+                <strong>Prospek Kerja:</strong>
+                <ul><li>Desainer grafis</li><li>Fotografer</li><li>Editor video</li><li>Content creator</li><li>Wirausaha kreatif</li></ul>
+              </div>
+              <a class="concentration-button" href="./program.html">Pelajari lebih lanjut <span aria-hidden="true">→</span></a>
+            </section>
+          </div>
         </div>
       </div>
     </section>
@@ -371,7 +451,7 @@
         <a href="#berita">Berita Sekolah</a>
         <a href="#berita">Pengumuman</a>
         <a href="#berita">Agenda Kegiatan</a>
-        <a href="#keunggulan">Program Karakter</a>
+        <a href="#konsentrasi-keahlian">Konsentrasi Keahlian</a>
         <a href="#spmb">Informasi Pendaftaran</a>
       </div>
 
@@ -407,6 +487,6 @@
     </div>
   </footer>
 
-  <script src="./assets/js/main.js?v=20270102-4" defer></script>
+  <script src="./assets/js/main.js?v=20270102-5" defer></script>
 </body>
 </html>
