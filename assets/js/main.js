@@ -145,6 +145,38 @@
     }).join('');
   }
 
+  function renderPartners(partners) {
+    const originalGroup = document.getElementById('partnerGroup');
+    const duplicateGroup = document.getElementById('partnerGroupDuplicate');
+    if (!originalGroup || !duplicateGroup || !Array.isArray(partners) || !partners.length) return;
+
+    const cards = partners.map(partner => {
+      const name = esc(partner.name || 'Mitra SMKAJ');
+      const logo = partner.logo ? assetUrl(partner.logo) : '';
+      return `<div class="partner-logo-card">
+        ${logo ? `<img src="${esc(logo)}" alt="Logo ${name}" loading="lazy" decoding="async">` : ''}
+        <span class="partner-logo-fallback" ${logo ? 'hidden' : ''}>${name}</span>
+      </div>`;
+    }).join('');
+
+    originalGroup.innerHTML = cards;
+    duplicateGroup.innerHTML = cards;
+
+    [originalGroup, duplicateGroup].forEach(group => {
+      group.querySelectorAll('.partner-logo-card img').forEach(img => {
+        const fallback = img.nextElementSibling;
+        img.addEventListener('error', () => {
+          img.hidden = true;
+          if (fallback) fallback.hidden = false;
+        }, { once: true });
+        img.addEventListener('load', () => {
+          if (fallback) fallback.hidden = true;
+          img.hidden = false;
+        }, { once: true });
+      });
+    });
+  }
+
   function renderGallery(gallery) {
     const section = document.getElementById('galeri');
     const grid = document.getElementById('galleryGrid');
@@ -246,11 +278,13 @@
     loadJson('data/site.json', {}),
     loadJson('data/programs.json', []),
     loadJson('data/news.json', []),
-    loadJson('data/gallery.json', [])
-  ]).then(([settings, programs, news, gallery]) => {
+    loadJson('data/gallery.json', []),
+    loadJson('data/partners.json', [])
+  ]).then(([settings, programs, news, gallery, partners]) => {
     renderSettings(settings);
     renderPrograms(programs);
     renderNews(news);
     renderGallery(gallery);
+    renderPartners(partners);
   });
 })();
