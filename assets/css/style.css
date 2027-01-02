@@ -1597,6 +1597,7 @@ html { scroll-padding-top: 100px; }
 .why-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 24px;
 }
 .why-card {
